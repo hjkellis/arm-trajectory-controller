@@ -1,3 +1,5 @@
+#include <sstream>
+
 #include "arm_interface/joint_interface.hpp"
 
 #include "arm_interface/serial_port.hpp"
@@ -16,7 +18,7 @@ JointInterface::JointInterface() : Node("arm_interface") {
   serial_subscriber_ = create_subscription<std_msgs::msg::String>(
       "serial_rx", 10,
       [this] (const std_msgs::msg::String::SharedPtr msg) {
-        serial_->write_data(msg->data);
+        // serial_->write_data(msg->data);
       }
   );
 
@@ -24,6 +26,9 @@ JointInterface::JointInterface() : Node("arm_interface") {
       "joint_states", 10,
       [this] (const sensor_msgs::msg::JointState msg) {
         std_msgs::msg::String str = serial_format(msg);
+
+        RCLCPP_INFO(get_logger(), "%s", str.data.c_str());
+
         serial_publisher_->publish(str);
       }
   );
@@ -39,6 +44,17 @@ void JointInterface::serial_rx() {
 }
 
 std_msgs::msg::String JointInterface::serial_format(sensor_msgs::msg::JointState msg) const {
+
+  std::ostringstream oss;
+
+  oss << "<MOVE,";
+  for (size_t i = 0; i < msg.name.size(); ++i) {
+    oss << msg.position[i] << ",";
+  }
+  oss << "NULL>";
+
   std_msgs::msg::String str_msg;
+  str_msg.data = oss.str();
+
   return str_msg;
 }

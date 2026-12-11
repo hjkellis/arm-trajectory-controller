@@ -1,6 +1,10 @@
 #include "arm_interface/se3_interface.hpp"
 
 SE3Interface::SE3Interface() : JointInterface() {
+  declare_parameter("tui", true);
+
+  bool tui_on = get_parameter("tui").as_bool();
+
   se3_subscriber_ = create_subscription<geometry_msgs::msg::Pose>(
       "se3_ee", 10,
       [this] (const geometry_msgs::msg::Pose::SharedPtr msg) {

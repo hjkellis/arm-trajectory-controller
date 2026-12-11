@@ -104,7 +104,7 @@ install(
   DIRECTORY
   launch
   DESTINATION
-  share/${PROJECT_NAME}/launch
+  share/${PROJECT_NAME}
 )
 
 # Export and package

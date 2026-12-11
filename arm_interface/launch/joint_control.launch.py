@@ -45,7 +45,7 @@ def generate_launch_description():
     hw_interface = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(arm_interface,
-                         'launch'
+                         'launch',
                          'interface.launch.py'
                          )
         ),
